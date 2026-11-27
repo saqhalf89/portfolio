@@ -1,9 +1,0 @@
-{
-  "name": "portfolio",
-  "compatibility_date": "2024-01-01",
-  "pages_build_output_dir": "./dist",
-  "vars": {
-    "STEAM_API_KEY": "6669270DE9C232292766ADBECC88CF7F",
-    "STEAM_ID": "76561199544449832"
-  }
-}
