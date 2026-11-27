@@ -1,0 +1,56 @@
+  ---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout>
+  <main class="min-h-screen p-6 md:p-12 max-w-2xl mx-auto flex flex-col justify-center">
+    
+    <!-- Навигация назад -->
+    <a href="/" class="inline-flex items-center text-stone-500 dark:text-stone-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors mb-12">
+      <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+      На главную
+    </a>
+
+    <h2 class="text-3xl font-bold text-stone-800 dark:text-stone-100 mb-6">Связаться со мной</h2>
+    
+    <p class="text-stone-600 dark:text-stone-400 mb-8 text-lg">
+      Если у тебя есть интересный проект, предложение или просто хочешь поболтать — пиши в любую из соцсетей или на почту.
+    </p>
+
+    <!-- Блок с почтой и кнопкой -->
+    <div class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-2xl p-6 md:p-8 transition-colors duration-300 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <h3 class="text-lg font-bold text-stone-800 dark:text-stone-100 mb-2">Электронная почта</h3>
+        <span class="text-emerald-600 dark:text-emerald-400 font-medium text-lg">
+          saqhаlf89@mail.ru
+        </span>
+      </div>
+      
+      <!-- Кнопка копирования -->
+      <button id="copy-btn" class="px-5 py-2.5 bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 text-sm font-medium rounded-xl hover:bg-stone-200 dark:hover:bg-stone-700 transition-colors border border-stone-200 dark:border-stone-700">
+        Скопировать
+      </button>
+    </div>
+
+    <!-- Скрипт для копирования -->
+    <script>
+      const copyBtn = document.getElementById('copy-btn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText('saqhаlf89@mail.ru');
+            const originalText = copyBtn.innerText;
+            copyBtn.innerText = 'Скопировано!';
+            copyBtn.classList.add('text-emerald-600', 'bg-emerald-50', 'border-emerald-200');
+            setTimeout(() => {
+              copyBtn.innerText = originalText;
+              copyBtn.classList.remove('text-emerald-600', 'bg-emerald-50', 'border-emerald-200');
+            }, 2000);
+          } catch (err) {
+            alert('Не удалось скопировать. Выделите почту вручную.');
+          }
+        });
+      }
+    </script>
+
+  </main>
+</Layout>

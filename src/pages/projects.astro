@@ -1,0 +1,58 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// Здесь мы будем хранить данные о проектах. 
+// Пока это заготовки, потом заменишь их на реальные описания.
+const projects = [
+  {
+    title: 'Парсер цен',
+    description: 'Собирает данные о товарах с сайта и выгружает их в удобный CSV файл.',
+    tags: ['Python', 'BeautifulSoup', 'Pandas'],
+    link: '#'
+  },
+  {
+    title: 'Discord Бот',
+    description: 'Уютный бот для сервера с системой модерации и музыкой.',
+    tags: ['Python', 'discord.py', 'API'],
+    link: '#'
+  },
+  {
+    title: 'Telegram Бот',
+    description: 'Бот для отслеживания статусов и отправки уведомлений.',
+    tags: ['Python', 'aiogram'],
+    link: '#'
+  }
+];
+---
+<Layout>
+  <main class="min-h-screen p-6 md:p-12 max-w-4xl mx-auto">
+    
+    <!-- Навигация назад -->
+    <a href="/" class="inline-flex items-center text-stone-500 hover:text-emerald-600 transition-colors mb-12">
+      <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+      На главную
+    </a>
+
+    <h2 class="text-3xl font-bold text-stone-800 mb-8">Мои проекты</h2>
+
+    <div class="grid gap-6 md:grid-cols-2">
+      {projects.map((project) => (
+        <a href={project.link} class="group block p-6 bg-white border border-stone-200 rounded-2xl hover:border-emerald-300 hover:shadow-lg transition-all duration-300">
+          <h3 class="text-xl font-bold text-stone-800 group-hover:text-emerald-600 transition-colors mb-2">
+            {project.title}
+          </h3>
+          <p class="text-stone-600 mb-6 text-sm leading-relaxed">
+            {project.description}
+          </p>
+          <div class="flex flex-wrap gap-2">
+            {project.tags.map((tag) => (
+              <span class="px-2.5 py-1 bg-stone-100 text-stone-600 text-xs font-medium rounded-md">
+                {tag}
+              </span>
+            ))}
+          </div>
+        </a>
+      ))}
+    </div>
+  </main>
+</Layout>
